@@ -3,8 +3,9 @@
 namespace braga\db\exception;
 
 use braga\db\DataSource;
+use braga\tools\exception\BragaException;
 
-class GeneralSqlException extends \Exception
+class GeneralSqlException extends BragaException
 {
 	/**
 	 * @var DataSource

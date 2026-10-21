@@ -285,11 +285,10 @@ class DB implements DataSource
 			{
 				try
 				{
-					self::$connectionObject = new PDO(self::getConnectionConfigration()->getConnectionString(), self::getConnectionConfigration()->getUserName(), self::getConnectionConfigration()->getPassword());
+					self::$connectionObject = new PDO(self::getConnectionConfigration()->getConnectionString(), self::getConnectionConfigration()->getUserName(), self::getConnectionConfigration()->getPassword(), [ PDO::MYSQL_ATTR_INIT_COMMAND => self::getConnectionConfigration()->getInitCommand() ?? self::INIT_COMMAND ]);
 					self::$connectionObject->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 					self::$connectionObject->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, true);
 					self::$connectionObject->setAttribute(PDO::ATTR_PERSISTENT, true);
-					self::$connectionObject->setAttribute(PDO::MYSQL_ATTR_INIT_COMMAND, self::getConnectionConfigration()->getInitCommand() ?? self::INIT_COMMAND);
 					break;
 				}
 				catch(\Exception $e)

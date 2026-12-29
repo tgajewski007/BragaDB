@@ -155,7 +155,7 @@ class CollectionDB implements DataSource
 	// -------------------------------------------------------------------------
 	public static function setConnectionConfigration(ConnectionConfiguration $configuration)
 	{
-		throw new BragaException("BR:98102 Not implemented", 98102);
+		throw new BragaException("BR:10401 Not implemented", 10401);
 	}
 	// -------------------------------------------------------------------------
 }

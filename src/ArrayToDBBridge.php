@@ -164,7 +164,7 @@ class ArrayToDBBridge implements DataSource
 	// -------------------------------------------------------------------------
 	public static function setConnectionConfigration(ConnectionConfiguration $configuration)
 	{
-		throw new BragaException("BR:98101 Not implemented", 98101);
+		throw new BragaException("BR:10301 Not implemented", 10301);
 	}
 	// -------------------------------------------------------------------------
 }

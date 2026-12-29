@@ -26,16 +26,24 @@ class Collection implements \Iterator, \Countable
 	 */
 	protected $currentObj = null;
 	protected $inited = false;
+	protected bool $forUpdate;
 	// -------------------------------------------------------------------------
-	public function __construct(DataSource $db, DAO $prototype)
+	/**
+	 * Passing the mode explicitly is recommended. Inferring it from a public
+	 * isForUpdate() on the prototype is provided for migrating older callers.
+	 */
+	public function __construct(DataSource $db, DAO $prototype, ?bool $forUpdate = null)
 	{
 		$this->database = $db;
 		$this->prototype = $prototype;
+		$this->forUpdate = $forUpdate ?? (method_exists($prototype, 'isForUpdate')
+			&& (new \ReflectionMethod($prototype, 'isForUpdate'))->isPublic()
+			? (bool) $prototype->isForUpdate() : false);
 	}
 	// -------------------------------------------------------------------------
 	protected function materialize()
 	{
-		$this->currentObj = $this->prototype->getByDataSource($this->database);
+		$this->currentObj = $this->prototype->getByDataSource($this->database, $this->forUpdate);
 	}
 	// -------------------------------------------------------------------------
 	public function next(): void

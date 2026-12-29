@@ -362,7 +362,7 @@ class DB implements DataSource
 		$code = @$ociErrors["code"];
 		$message = @$ociErrors["message"];
 
-		throw new GeneralSqlException($this, $errorDesc . " " . $message, $code);
+		throw new GeneralSqlException($this, "BR:10501 " . $errorDesc . " " . $message . " (Oracle: " . $code . ")", 10501);
 	}
 	// -------------------------------------------------------------------------
 	public function __destruct()

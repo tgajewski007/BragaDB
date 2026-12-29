@@ -1,6 +1,7 @@
 <?php
 namespace braga\db\pgsql;
 use braga\db\ConnectionConfigurationSetter;
+use braga\db\DaoCache;
 use braga\db\DataSource;
 use braga\db\DataSourceMetaData;
 use braga\db\exception\GeneralSqlException;
@@ -61,7 +62,7 @@ class DB implements DataSource
 			else
 			{
 				$errors = $this->statement->errorInfo();
-				throw new GeneralSqlException($this, $errors, 100001);
+				throw new GeneralSqlException($this, 'BR:10101 Błąd wykonania zapytania SQL: ' . implode(' ', array_filter($errors, 'is_scalar')), 10101);
 			}
 		}
 		catch(PDOException $e)
@@ -76,41 +77,41 @@ class DB implements DataSource
 		{
 			// deadlock_detected
 			case '40P01':
-				return new \RuntimeException(
-					"BR:20001 Wykryto deadlock PostgreSQL, spróbuj ponownie",
-					20001,
+				return new BragaException(
+					"BR:10109 Wykryto deadlock PostgreSQL, spróbuj ponownie",
+					10109,
 					$e
 				);
 
 			// serialization_failure
 			case '40001':
-				return new \RuntimeException(
-					"BR:20002 Konflikt transakcji PostgreSQL, spróbuj ponownie",
-					20002,
+				return new BragaException(
+					"BR:10110 Konflikt transakcji PostgreSQL, spróbuj ponownie",
+					10110,
 					$e
 				);
 
 			// lock_not_available
 			case '55P03':
-				return new \RuntimeException(
-					"BR:20003 Dane są aktualnie zablokowane",
-					20003,
+				return new BragaException(
+					"BR:10111 Dane są aktualnie zablokowane",
+					10111,
 					$e
 				);
 
 			// unique_violation
 			case '23505':
-				return new \RuntimeException(
-					"BR:20004 Naruszenie unikalności danych",
-					20004,
+				return new BragaException(
+					"BR:10112 Naruszenie unikalności danych",
+					10112,
 					$e
 				);
 
 			// foreign_key_violation
 			case '23503':
-				return new \RuntimeException(
-					"BR:20005 Naruszenie integralności relacji",
-					20005,
+				return new BragaException(
+					"BR:10113 Naruszenie integralności relacji",
+					10113,
 					$e
 				);
 
@@ -206,7 +207,12 @@ class DB implements DataSource
 		if(self::$inTransaction)
 		{
 			self::$inTransaction = false;
-			return self::$connectionObject->commit();
+			$result = self::$connectionObject->commit();
+			if($result)
+			{
+				DaoCache::clear();
+			}
+			return $result;
 		}
 		else
 		{
@@ -220,7 +226,12 @@ class DB implements DataSource
 		if(self::$inTransaction)
 		{
 			self::$inTransaction = false;
-			return self::$connectionObject->rollback();
+			$result = self::$connectionObject->rollback();
+			if($result)
+			{
+				DaoCache::clear();
+			}
+			return $result;
 		}
 		else
 		{

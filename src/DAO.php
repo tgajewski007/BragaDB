@@ -17,7 +17,13 @@ interface DAO
 	 */
 	static function get($idDAO = null);
 	// -------------------------------------------------------------------------
-	static function getByDataSource(DataSource $db);
+	/**
+	 * @param $idDAO
+	 * @return DAO
+	 */
+	static function getForUpdate($idDAO = null);
+	// -------------------------------------------------------------------------
+	static function getByDataSource(DataSource $db, bool $forUpdate = false);
 	// -------------------------------------------------------------------------
 	public function getKey();
 	// -------------------------------------------------------------------------

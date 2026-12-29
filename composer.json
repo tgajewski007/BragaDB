@@ -22,8 +22,8 @@
     }
   ],
   "require": {
-    "braga/tools": "~4.3",
-    "php": ">=8.2",
+    "braga/tools": "@stable",
+    "php": ">=8.3",
     "ext-pdo": "*"
   },
   "minimum-stability": "stable",

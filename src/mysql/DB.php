@@ -22,8 +22,6 @@ class DB implements DataSource
 {
 	use ConnectionConfigurationSetter;
 	// -----------------------------------------------------------------------------------------------------------------
-	public const INIT_COMMAND = "SET NAMES utf8 COLLATE 'utf8_polish_ci'";
-	// -----------------------------------------------------------------------------------------------------------------
 	protected static ?PDO $connectionObject = null;
 	protected ?PDOStatement $statement = null;
 	protected array $params = [];
@@ -354,12 +352,23 @@ class DB implements DataSource
 		if(empty(self::$connectionObject))
 		{
 			$config = self::getConnectionConfigration();
-			$connection = new PDO($config->getConnectionString(), $config->getUserName(), $config->getPassword(), [
-				PDO::MYSQL_ATTR_INIT_COMMAND       => $config->getInitCommand() ?? self::INIT_COMMAND,
+			$options = [
 				PDO::MYSQL_ATTR_FOUND_ROWS         => true,
 				PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => self::$bufferedQueries,
 				PDO::ATTR_ERRMODE                  => PDO::ERRMODE_EXCEPTION,
-			]);
+			];
+
+			if($config->getInitCommand() !== null)
+			{
+				$options[PDO::MYSQL_ATTR_INIT_COMMAND] = $config->getInitCommand();
+			}
+
+			$connection = new PDO(
+				$config->getConnectionString(),
+				$config->getUserName(),
+				$config->getPassword(),
+				$options
+			);
 			if(self::$lockWaitTimeout !== null)
 			{
 				self::applyLockWaitTimeout($connection, self::$lockWaitTimeout);

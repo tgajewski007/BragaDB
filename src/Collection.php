@@ -37,8 +37,8 @@ class Collection implements \Iterator, \Countable
 		$this->database = $db;
 		$this->prototype = $prototype;
 		$this->forUpdate = $forUpdate ?? (method_exists($prototype, 'isForUpdate')
-			&& (new \ReflectionMethod($prototype, 'isForUpdate'))->isPublic()
-			? (bool) $prototype->isForUpdate() : false);
+		&& (new \ReflectionMethod($prototype, 'isForUpdate'))->isPublic()
+			? (bool)$prototype->isForUpdate() : false);
 	}
 	// -------------------------------------------------------------------------
 	protected function materialize()
@@ -101,4 +101,4 @@ class Collection implements \Iterator, \Countable
 	}
 	// -------------------------------------------------------------------------
 }
-?>
+
